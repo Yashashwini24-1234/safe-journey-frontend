@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Safe Journey Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="style.css" />
+ 
+
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a5cff">
+</head>
+
+
+<body>
+
+<header class="top-bar">
+  <h1>🚗 Safe Journey Guide</h1>
+  <p>Travel Smart • Travel Safe</p>
+</header>
+
+<div id="route-panel" class="controls">
+  <input type="text" id="from" placeholder="From location" />
+  <input type="text" id="to" placeholder="To destination" />
+  <button onclick="findRoute()">Find Route</button>
+</div>
+
+<div id="route-info" class="route-info" style="display:none;"></div>
+
+<div id="map"></div>
+
+<!-- 🚨 SOS -->
+<button class="sos-fab" onclick="toggleSOSPanel()">
+  <i class="fa-solid fa-bell"></i>
+</button>
+
+<div class="sos-panel" id="sosPanel">
+  <h3>🚨 Emergency SOS</h3>
+  <button class="add-btn" onclick="addSOSContacts()">➕ Add Emergency Contacts</button>
+  <div id="sosContactsList"></div>
+</div>
+
+<!-- 🤖 CHATBOT FLOATING BUTTON -->
+<button class="chatbot-fab" onclick="toggleChatbot()">🤖</button>
+
+<!-- 🤖 CHATBOT PANEL -->
+<div id="chatbotPanel" class="chatbot-panel">
+  <div class="chatbot-header">
+    <span>🤖 AI Safety Assistant</span>
+    <span style="cursor:pointer;" onclick="toggleChatbot()">✖</span>
+    
+  </div>
+
+  <div id="chatbotMessages" class="chatbot-messages">
+    <div class="chatbot-message bot-msg">
+      👋 Hi! Ask me about safe routes, areas, or emergencies.
+    </div>
+  </div>
+
+  <div class="chatbot-input">
+    <input
+      type="text"
+      id="chatbotInput"
+      placeholder="Ask about routes, safety, SOS..."
+      onkeydown="if(event.key==='Enter') sendChat()"
+    />
+    <button onclick="sendChat()">Send</button>
+    <button onclick="startVoice()">🎤</button>
+
+  </div>
+</div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

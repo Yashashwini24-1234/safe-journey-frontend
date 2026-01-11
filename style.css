@@ -1,0 +1,306 @@
+/* ========================= */
+/* GLOBAL RESET & LOCK */
+/* ========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f4f6f9;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+.top-bar {
+  background: #0a5cff;
+  color: white;
+  height: 72px;                 /* 🔒 locked height */
+  min-height: 72px;
+  max-height: 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.top-bar p {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+/* ========================= */
+/* CONTROLS */
+/* ========================= */
+.controls,
+#route-panel {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  background: #fff;
+}
+
+.controls input,
+#route-panel input {
+  width: 220px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.controls button {
+  height: 38px;
+  padding: 8px 18px;
+  background: #0a5cff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.controls button i {
+  margin-right: 6px;
+}
+
+input, button {
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 6px;
+}
+
+/* ========================= */
+/* ROUTE INFO */
+/* ========================= */
+.route-info {
+  background: white;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+  border-bottom: 1px solid #ddd;
+}
+
+.route-info span {
+  margin: 0 15px;
+  color: #0a5cff;
+}
+
+/* ========================= */
+/* MAP */
+/* ========================= */
+#map {
+  width: 100%;
+  height: calc(100vh - 72px - 60px); /* 🔒 header + controls */
+}
+
+/* ========================= */
+/* LEGEND */
+/* ========================= */
+.legend {
+  position: absolute;
+  bottom: 90px;
+  left: 12px;
+  background: white;
+  padding: 12px;
+  font-size: 13px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  display: none;
+}
+
+/* ========================= */
+/* 🚨 SOS FLOATING BUTTON */
+/* ========================= */
+.sos-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: red;
+  color: white;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 20px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,0,0,0.6);
+  animation: pulse 1.5s infinite;
+  z-index: 9999;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px rgba(255,0,0,0.6); }
+  50% { box-shadow: 0 0 30px rgba(255,0,0,0.9); }
+  100% { box-shadow: 0 0 10px rgba(255,0,0,0.6); }
+}
+
+/* ========================= */
+/* SOS PANEL */
+/* ========================= */
+.sos-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 100px;
+  width: 320px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  padding: 16px;
+  display: none;
+  z-index: 9999;
+}
+
+.sos-panel h3 {
+  margin-top: 0;
+  color: red;
+}
+
+.sos-panel button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.add-btn {
+  background: #0a5cff;
+  color: white;
+}
+
+.contact-item {
+  margin-top: 6px;
+  padding: 8px;
+  background: #f1f1f1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+@media (max-width: 768px) {
+  .controls,
+  #route-panel {
+    flex-direction: column;
+  }
+
+  .controls input,
+  .controls button,
+  #route-panel input {
+    width: 100%;
+  }
+
+  #map {
+    height: calc(100vh - 72px - 120px);
+  }
+}
+/* --- EXISTING CSS REMAINS UNCHANGED --- */
+
+/* ========================= */
+/* 🤖 AI CHATBOT */
+/* ========================= */
+
+.chatbot-fab {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #0a5cff;
+  color: white;
+  font-size: 26px;
+  border: none;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+
+.chatbot-panel {
+  position: fixed;
+  left: 20px;
+  bottom: 100px;
+  width: 340px;
+  height: 420px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.3);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.chatbot-header {
+  background: #0a5cff;
+  color: white;
+  padding: 12px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background: #f4f6f9;
+}
+
+.chatbot-message {
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  max-width: 80%;
+  font-size: 14px;
+}
+
+.user-msg {
+  background: #0a5cff;
+  color: white;
+  margin-left: auto;
+}
+
+.bot-msg {
+  background: #e0e0e0;
+}
+
+.chatbot-input {
+  display: flex;
+  padding: 10px;
+  gap: 8px;
+}
+
+.chatbot-input input {
+  flex: 1;
+  padding: 8px;
+}
+
+.chatbot-input button {
+  background: #0a5cff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+}
